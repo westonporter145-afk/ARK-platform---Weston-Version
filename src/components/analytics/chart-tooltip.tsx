@@ -114,7 +114,7 @@ export function ChartTooltip({
         {model.total ? (
           <p className="mt-1 font-display text-lg tabular-nums leading-none text-heading">
             {model.total}
-            {model.totalComparison ? (
+            {model.totalComparison && !(model.series && model.series.length > 0) ? (
               <span className={`ml-2 align-middle text-xs font-semibold ${comparisonClass(model.totalComparison)}`}>
                 {model.totalComparison}
               </span>
@@ -122,7 +122,7 @@ export function ChartTooltip({
           </p>
         ) : null}
         {model.series && model.series.length > 0 ? (
-          <ul className="mt-2.5 space-y-1.5 border-t border-line/80 pt-2">
+          <ul className={`${model.total ? "mt-2.5 border-t border-line/80 pt-2" : "mt-2"} space-y-1.5`}>
             {model.series.map((row) => (
               <li key={row.id} className="flex items-baseline justify-between gap-4 text-xs">
                 <span className="flex min-w-0 items-center gap-1.5">
@@ -133,15 +133,17 @@ export function ChartTooltip({
                   />
                   <span className="truncate font-medium text-heading">{row.label}</span>
                 </span>
-                <span className="shrink-0 text-right tabular-nums text-heading">
-                  {row.value}
-                  {row.comparison ? (
-                    <span className={`ml-1.5 text-[10px] font-semibold ${comparisonClass(row.comparison)}`}>{row.comparison}</span>
-                  ) : null}
-                </span>
+                <span className="shrink-0 text-right tabular-nums text-heading">{row.value}</span>
               </li>
             ))}
           </ul>
+        ) : null}
+        {model.totalComparison && model.series && model.series.length > 0 ? (
+          <p
+            className={`mt-2 border-t border-line/80 pt-2 text-xs font-semibold ${comparisonClass(model.totalComparison)}`}
+          >
+            {model.totalComparison}
+          </p>
         ) : null}
       </div>
     </>,
