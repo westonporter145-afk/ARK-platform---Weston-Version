@@ -1,0 +1,12 @@
+---
+description: Canonical GitHub remote for this project — always push here
+alwaysApply: true
+---
+
+# GitHub remote (Weston)
+
+**Canonical source of truth:** https://github.com/westonporter145-afk/ARK-platform---Weston-Version.git
+
+- `origin` must always point at this repo for fetch/push.
+- Do **not** push to `malfieri05/Leilo` or any other remote unless Weston explicitly asks.
+- When asked to push, use this URL as the main destination.
